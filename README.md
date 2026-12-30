@@ -270,3 +270,35 @@ Deployment questions → Discussions; Bugs → Issues
 ## 📄 License
 ![License-Apache2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
 [Apache-2.0](https://apache.org/licenses/LICENSE-2.0)
+
+
+## Event-Driven Architecture
+
+OpenPlanter publishes domain events — consumers react without coupling.
+
+### Built-in Topics
+| Topic | Producer | Consumers |
+|-------|----------|-----------|
+| `item.created` | Item service | Search indexer, Notifications |
+| `item.updated` | Item service | Search indexer |
+| `order.paid` | Payment service | Fulfillment, Analytics, Email |
+
+### Publish
+```java
+events.publish(ItemCreatedEvent.builder()
+    .itemId(item.getId())
+    .tenantId(tenantId)
+    .timestamp(Instant.now())
+    .build());
+```
+
+### Consume
+```java
+@KafkaListener(topics = "item.created", groupId = "search-indexer")
+public void onItemCreated(ItemCreatedEvent event) {
+    searchIndex.index(event.getItemId());
+}
+```
+
+### Delivery Guarantee
+Exactly-once via Kafka transactions + idempotent consumers.
