@@ -260,3 +260,13 @@ We're transparent about what OpenPlanter currently **does not** support:
 - ❌ iOS SDK is community-maintained
 
 None of these are architectural blockers — just prioritization.
+
+
+## 🚀 Self-host
+You can deploy this project on your own infrastructure.
+Commercial self-host is allowed under license terms.
+## 💬 Discussion
+Deployment questions → Discussions; Bugs → Issues
+## 📄 License
+![License-Apache2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
+[Apache-2.0](https://apache.org/licenses/LICENSE-2.0)
